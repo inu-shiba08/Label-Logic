@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LabelLogic AI - Food, Medicine & Salt Safety Intelligence</title>
+    <meta name="description" content="Clear, honest ingredient breakdowns, active salts analysis, side effects after taking, added sugar audits, and safety grades for foods and medicines.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/style.css?v=14.0">
+</head>
+<body class="dark-theme">
+    <!-- Grain Textured Aurora Mesh Fluid Background Engine -->
+    <div class="aurora-mesh-container" id="auroraMeshContainer" aria-hidden="true">
+        <div class="aurora-blob blob-1"></div>
+        <div class="aurora-blob blob-2"></div>
+        <div class="aurora-blob blob-3"></div>
+        <div class="aurora-blob blob-4"></div>
+    </div>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Ethereal Cinematic Top Spotlight Beam -->
+    <div class="spotlight-wrapper" id="topSpotlight" aria-hidden="true">
+        <div class="spotlight-emitter"></div>
+        <div class="spotlight-cone"></div>
+        <div class="spotlight-ambient-glow"></div>
+    </div>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo-group">
+                <div class="logo-icon-wrapper">
+                    <i class="fa-solid fa-flask-vial logo-icon"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">LabelLogic <span class="accent-text">AI</span></span>
+                    <span class="logo-subtitle">Food, Medicine & Salt Safety Intelligence</span>
+                </div>
+            </div>
+            
+            <div class="nav-actions">
+                <div class="model-badge">
+                    <span class="pulse-dot"></span>
+                    <i class="fa-solid fa-shield-heart"></i>
+                    <span>Live Safety Engine</span>
+                </div>
+                <button id="themeToggleBtn" class="icon-btn" title="Toggle Theme" aria-label="Toggle dark/light theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Top Screen Master Interface Switcher: Food vs Medicine -->
+        <section class="master-interface-switch-container">
+            <div class="master-switch-bar">
+                <button type="button" id="masterFoodSwitchBtn" class="master-switch-btn active" data-app-mode="food">
+                    <div class="master-btn-icon food-icon"><i class="fa-solid fa-utensils"></i></div>
+                    <div class="master-btn-meta">
+                        <span class="master-btn-title">🥗 Food & Groceries</span>
+                        <span class="master-btn-subtitle">Ingredients, Added Sugars, NOVA & E-Numbers</span>
+                    </div>
+                    <span class="master-active-badge">Active Mode</span>
+                </button>
+                <button type="button" id="masterMedicineSwitchBtn" class="master-switch-btn" data-app-mode="medicine">
+                    <div class="master-btn-icon med-icon"><i class="fa-solid fa-pills"></i></div>
+                    <div class="master-btn-meta">
+                        <span class="master-btn-title">💊 Medicine & Salts</span>
+                        <span class="master-btn-subtitle">Active Salts & Side Effects After Taking</span>
+                    </div>
+                    <span class="master-active-badge">Active Mode</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             WORKSPACE 1: FOOD & GROCERIES INTERFACE
+             =============================================================== -->
+        <div id="foodAppWorkspace" class="app-workspace active">
+            <!-- Food Hero Section -->
+            <section class="hero-section">
+                <div class="badge-pill">
+                    <i class="fa-solid fa-apple-whole"></i>
+                    <span>Food Nutrition & Ingredient Transparency</span>
+                </div>
+                <h1 class="hero-title">Know what’s really in your food.</h1>
+                <p class="hero-desc">
+                    Search or scan any packaged food, grocery item, snack, or drink.
+                    Get instant breakdowns of <strong>hidden added sugars</strong>, <strong>harmful food additives (E-numbers)</strong>, <strong>NOVA ultra-processing level</strong>, and comprehensive <strong>health grades</strong>.
+                </p>
+            </section>
+
+            <!-- Food Mode Navigation Tabs -->
+            <section class="tabs-container">
+                <div class="tabs-nav" role="tablist">
+                    <button class="tab-btn active" data-tab="search-tab">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search Food</span>
+                    </button>
+                    <button class="tab-btn" data-tab="scan-tab">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>Snap a Label</span>
+                    </button>
+                    <button class="tab-btn" data-tab="barcode-tab">
+                        <i class="fa-solid fa-barcode"></i>
+                        <span>Scan Barcode</span>
+                    </button>
+                    <button class="tab-btn" data-tab="custom-tab">
+                        <i class="fa-solid fa-receipt"></i>
+                        <span>Paste Ingredients</span>
+                    </button>
+                    <button class="tab-btn" data-tab="compare-tab">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        <span>Compare 2 Foods</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Tab 1: Food Search View -->
+            <section id="search-tab" class="tab-content active">
+                <div class="search-card glass-panel">
+                    <form id="searchForm" class="search-input-wrapper">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search any food or beverage (e.g. 'Nutella', 'Coca Cola Classic', 'Doritos', 'Maggi Noodles', 'Cheerios')..." autocomplete="off">
+                        <button type="submit" class="primary-btn search-btn">
+                            <span>Analyze Food</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </form>
+
+                    <!-- Quick Examples Pills -->
+                    <div class="quick-examples-container">
+                        <span class="quick-label"><i class="fa-regular fa-lightbulb"></i> Popular food picks:</span>
+                        <div class="chips-group" id="sampleChipsGroup">
+                            <button class="chip-item" data-query="Nutella Hazelnut Spread">🌰 Nutella</button>
+                            <button class="chip-item" data-query="Coca-Cola Classic (330ml Can)">🥤 Coca-Cola</button>
+                            <button class="chip-item" data-query="Doritos Nacho Cheese Tortilla Chips">🧀 Doritos Nacho</button>
+                            <button class="chip-item" data-query="Maggi 2-Minute Masala Noodles">🍜 Maggi Noodles</button>
+                            <button class="chip-item" data-query="Cheerios Whole Grain Cereal">🥣 Cheerios Cereal</button>
+                            <button class="chip-item" data-query="Red Bull Energy Drink (250ml)">⚡ Red Bull</button>
+                        </div>
+                    </div>
+
+                    <div class="helper-note">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Need clinical medicine active salts & side effects? Switch to the <a href="#" id="jumpToMedTopBtn" style="color: var(--accent-cyan); font-weight: 700; text-decoration: underline;">Medicine & Salts interface</a> at the top.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 2: Scan Food Label Photo View -->
+            <section id="scan-tab" class="tab-content">
+                <div class="scan-card glass-panel">
+                    <div class="drop-zone" id="dropZone">
+                        <div class="drop-zone-content">
+                            <div class="drop-zone-icon">
+                                <i class="fa-solid fa-camera-retro"></i>
+                            </div>
+                            <h3>Upload or Drop Food Packaging / Label Photo</h3>
+                            <p>Drag and drop a photo of the ingredient list or nutrition fact table, or click to select from your device.</p>
+                            <input type="file" id="fileInput" accept="image/*" class="file-input-hidden">
+                            <button type="button" class="secondary-btn" id="browseBtn">
+                                <i class="fa-solid fa-image"></i> Choose Photo
+                            </button>
+                            <button type="button" class="secondary-btn" id="cameraBtn">
+                                <i class="fa-solid fa-camera"></i> Use Camera
+                            </button>
+                        </div>
+                        <div class="camera-panel" id="cameraPanel" style="display: none;">
+                            <video id="cameraVideo" class="camera-video" autoplay muted playsinline></video>
+                            <div class="camera-actions">
+                                <button type="button" class="primary-btn" id="captureBtn"><i class="fa-solid fa-camera"></i> Capture Photo</button>
+                                <button type="button" class="secondary-btn" id="closeCameraBtn"><i class="fa-solid fa-xmark"></i> Close Camera</button>
+                            </div>
+                        </div>
+                        <div class="drop-zone-preview" id="previewContainer" style="display: none;">
+                            <img id="imagePreview" alt="Label Preview" class="preview-img">
+                            <div class="preview-actions">
+                                <button type="button" id="removeImgBtn" class="icon-btn danger-btn" title="Remove image"><i class="fa-solid fa-trash"></i></button>
+                                <input type="text" id="imageNameHint" class="input-field" placeholder="Optional Product Name / Brand">
+                                <button type="button" id="analyzeImgBtn" class="primary-btn"><i class="fa-solid fa-magnifying-glass-chart"></i> Read & Analyze Label</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="helper-note" style="margin-top: 1.2rem;">
+                        <i class="fa-regular fa-lightbulb"></i>
+                        <span>Tip: For best accuracy, make sure the text and numbers on the label are well-lit and in focus.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 3: Paste Food Ingredients -->
+            <section id="custom-tab" class="tab-content">
+                <div class="custom-card glass-panel">
+                    <div class="input-grid">
+                        <div class="input-col">
+                            <label for="customProductName" class="input-label">Food Product Name & Brand (Optional)</label>
+                            <input type="text" id="customProductName" class="input-field" placeholder="e.g. Oatmeal Raisin Cookies or Protein Bar">
+                        </div>
+                        <div class="input-col">
+                            <label for="customProductType" class="input-label">Product Type</label>
+                            <select id="customProductType" class="input-field">
+                                <option value="food" selected>Packaged Food, Beverage or Snack</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="textarea-wrapper">
+                        <label for="customIngredientsText" class="input-label">Paste Ingredients List / Nutrition Facts</label>
+                        <textarea id="customIngredientsText" class="custom-textarea" rows="5" placeholder="e.g. Sugar, Vegetable Oil (Palm), Wheat Flour, High Fructose Corn Syrup, Salt, Soy Lecithin (E322), Sodium Bicarbonate, Artificial Flavor (Vanillin)..."></textarea>
+                    </div>
+                    <button type="button" id="analyzeCustomBtn" class="primary-btn">
+                        <i class="fa-solid fa-flask-vial"></i> Analyze Ingredients
+                    </button>
+                    <div class="helper-note" style="margin-top: 1.2rem;">
+                        <i class="fa-regular fa-lightbulb"></i>
+                        <span>Tip: You can copy and paste ingredient lists from online grocery sites, delivery apps, or product packages.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 4: Barcode Scanner -->
+            <section id="barcode-tab" class="tab-content">
+                <div class="scan-card glass-panel">
+                    <div class="barcode-input-section">
+                        <div class="card-header">
+                            <div class="card-icon" style="background: rgba(245,158,11,0.12); color: #f59e0b;"><i class="fa-solid fa-barcode"></i></div>
+                            <div>
+                                <h3 class="card-title">Scan or Enter Food Barcode Number</h3>
+                                <span class="card-subtitle">Works with standard retail barcodes (EAN-13, EAN-8, UPC-A)</span>
+                            </div>
+                        </div>
+
+                        <div class="barcode-form-row">
+                            <div class="barcode-input-wrapper">
+                                <i class="fa-solid fa-barcode" style="color: var(--accent-amber); font-size: 1.2rem;"></i>
+                                <input type="text" id="barcodeInput" class="search-input" placeholder="Enter barcode number (e.g. 8901491100250)" maxlength="14" inputmode="numeric" autocomplete="off">
+                            </div>
+                            <button type="button" id="barcodeLookupBtn" class="secondary-btn">
+                                <i class="fa-solid fa-magnifying-glass"></i> Quick Lookup
+                            </button>
+                            <button type="button" id="barcodeAnalyzeBtn" class="primary-btn">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Full Analysis
+                            </button>
+                        </div>
+
+                        <div class="barcode-upload-row">
+                            <span class="quick-label"><i class="fa-solid fa-camera"></i> Or upload barcode photo:</span>
+                            <input type="file" id="barcodeFileInput" accept="image/*" class="file-input-hidden">
+                            <button type="button" id="barcodeBrowseBtn" class="secondary-btn">
+                                <i class="fa-solid fa-image"></i> Upload Barcode Image
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Barcode Lookup Result Preview -->
+                    <div id="barcodeLookupResult" class="barcode-result-card" style="display: none;">
+                        <div class="barcode-product-info">
+                            <img id="barcodeProductImg" src="" alt="Product" class="barcode-product-thumb">
+                            <div class="barcode-product-details">
+                                <h3 id="barcodeProductName">Product Name</h3>
+                                <div class="barcode-meta-row">
+                                    <span id="barcodeProductBrand" class="barcode-meta-pill"><i class="fa-solid fa-tag"></i> Brand</span>
+                                    <span id="barcodeProductCategory" class="barcode-meta-pill"><i class="fa-solid fa-layer-group"></i> Category</span>
+                                    <span id="barcodeProductBarcode" class="barcode-meta-pill" style="font-family: var(--font-mono);"><i class="fa-solid fa-barcode"></i> 0000000000000</span>
+                                </div>
+                                <div id="barcodeNutriRow" class="barcode-nutri-row"></div>
+                                <p id="barcodeIngredients" class="barcode-ingredients-text"></p>
+                            </div>
+                        </div>
+                        <button type="button" id="barcodeRunFullAnalysis" class="primary-btn" style="width: 100%; margin-top: 1rem;">
+                            <i class="fa-solid fa-flask-vial"></i> Run Full LabelLogic Analysis on This Product
+                        </button>
+                    </div>
+
+                    <!-- Quick Barcode Examples -->
+                    <div class="quick-examples-container" style="margin-top: 1.5rem;">
+                        <span class="quick-label"><i class="fa-regular fa-lightbulb"></i> Try sample barcodes:</span>
+                        <div class="chips-group">
+                            <button class="chip-item barcode-chip" data-barcode="8901491100250">🥔 Lay's India (8901491100250)</button>
+                            <button class="chip-item barcode-chip" data-barcode="5449000000996">🥤 Coca-Cola (5449000000996)</button>
+                            <button class="chip-item barcode-chip" data-barcode="3017620422003">🌰 Nutella (3017620422003)</button>
+                            <button class="chip-item barcode-chip" data-barcode="5000159407236">🍫 Kit Kat (5000159407236)</button>
+                            <button class="chip-item barcode-chip" data-barcode="8901063094802">🍜 Maggi Noodles (8901063094802)</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 5: Side-by-Side Comparison -->
+            <section id="compare-tab" class="tab-content">
+                <div class="compare-card glass-panel">
+                    <div class="compare-inputs-grid">
+                        <div class="compare-col">
+                            <div class="compare-badge badge-1">Food Option A</div>
+                            <input type="text" id="compareP1" class="input-field" placeholder="e.g. Oreo Original Cookies">
+                        </div>
+                        <div class="vs-divider">
+                            <span>VS</span>
+                        </div>
+                        <div class="compare-col">
+                            <div class="compare-badge badge-2">Food Option B</div>
+                            <input type="text" id="compareP2" class="input-field" placeholder="e.g. Simple Mills Almond Flour Cookies">
+                        </div>
+                    </div>
+                    <div class="compare-action">
+                        <button type="button" id="runCompareBtn" class="primary-btn compare-btn">
+                            <i class="fa-solid fa-scale-balanced"></i> Compare Side by Side
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Food Loading Indicator -->
+            <div id="loadingState" class="loading-container" style="display: none;">
+                <div class="loading-pulse-ring"></div>
+                <div class="loading-spinner">
+                    <div class="spinner-inner"></div>
+                </div>
+                <h3 class="loading-title">Reviewing ingredients & safety data...</h3>
+                <p class="loading-sub">Decoding active compounds, safety profiles, and clinical impact...</p>
+            </div>
+
+            <!-- Main Single Product Result Container (Food / Standard Mode) -->
+            <div id="resultContainer" class="result-container" style="display: none;">
+                <!-- Top Summary Card with Food Product Image -->
+                <div class="result-header-card glass-panel food-header-card">
+                    <div class="product-identity-wrapper">
+                        <div class="product-avatar-box" id="resProductImgWrapper">
+                            <img id="resProductImg" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&auto=format&fit=crop&q=80" alt="Product Image" class="product-avatar-img">
+                            <div class="product-avatar-badge"><i class="fa-solid fa-utensils"></i></div>
+                        </div>
+                        <div class="header-left">
+                            <div class="category-tag" id="resCategory">Category</div>
+                            <h2 class="product-title" id="resProductName">Product Name</h2>
+                            <div class="brand-serving" id="resBrandServing">Brand | Serving Size</div>
+                            <p class="summary-verdict" id="resSummaryVerdict">Verdict description...</p>
+                        </div>
+                    </div>
+                    <div class="header-right">
+                        <div class="grade-circle-card" id="resGradeCard">
+                            <span class="grade-label">Safety Grade</span>
+                            <div class="grade-letter" id="resGradeLetter">A</div>
+                            <span class="grade-desc" id="resGradeDesc">Safe</span>
+                        </div>
+                        <div class="score-pill">
+                            <span class="score-number" id="resHealthScore">85</span>
+                            <span class="score-max">/100</span>
+                            <span class="score-tag" id="resScoreTag">Health Score</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Toolbar (Print / Share) -->
+                <div class="result-toolbar">
+                    <div class="consumption-advice" id="resConsumptionAdvice">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Recommended for Daily Consumption</span>
+                    </div>
+                    <div class="toolbar-buttons">
+                        <button class="secondary-btn" id="printReportBtn">
+                            <i class="fa-solid fa-print"></i> Print Report
+                        </button>
+                        <button class="secondary-btn" id="copySummaryBtn">
+                            <i class="fa-solid fa-copy"></i> Copy Summary
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sticky Reading Mode Switcher for Food & Products -->
+                <div class="reading-mode-switcher-container">
+                    <div class="reading-mode-switcher" id="foodViewModeSwitcher">
+                        <button type="button" class="view-mode-btn active" data-view-mode="quick" id="foodViewQuickBtn">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>Quick Summary</span>
+                        </button>
+                        <button type="button" class="view-mode-btn" data-view-mode="detailed" id="foodViewDetailedBtn">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <span>Detailed Analysis</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Summary Mode Container (Food / Product) -->
+                <div id="foodQuickSummaryView" class="quick-summary-view">
+                    <!-- Immediate Danger Alert Banner -->
+                    <div id="foodDangerBanner" class="urgent-danger-banner" style="display: none;">
+                        <div class="danger-banner-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div class="danger-banner-content">
+                            <h3 class="danger-banner-title">🚨 CRITICAL HEALTH ALERT</h3>
+                            <p id="foodDangerBannerText" class="danger-banner-text">High risk food / product warning detected!</p>
+                        </div>
+                    </div>
+
+                    <!-- Color-Graded Verdict Banner -->
+                    <div id="foodQuickVerdictBanner" class="quick-verdict-banner verdict-safe">
+                        <div class="verdict-icon-box" id="foodQuickVerdictIcon">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div class="verdict-info-meta">
+                            <span class="verdict-sub-label">QUICK FOOD SCAN DECISION:</span>
+                            <h2 id="foodQuickVerdictTitle" class="verdict-title-text">SAFE TO EAT</h2>
+                        </div>
+                    </div>
+
+                    <!-- Voice Safety Assistant / Audio Readout Bar (Bilingual Hindi + English) -->
+                    <div class="glass-card quick-tts-card" id="foodQuickTtsCard">
+                        <div class="quick-tts-header">
+                            <div class="quick-tts-brand">
+                                <div class="quick-tts-icon-pulse" id="foodTtsPulseIcon">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                </div>
+                                <div class="quick-tts-info">
+                                    <div class="quick-tts-title-row">
+                                        <h4 class="quick-tts-title">Voice Safety Readout</h4>
+                                        <span class="tts-badge">AI Narration</span>
+                                    </div>
+                                    <p class="quick-tts-subtitle">Listen to instant food safety verdict & consumption guidance</p>
+                                </div>
+                            </div>
+                            
+                            <div class="quick-tts-actions">
+                                <!-- Language Switcher -->
+                                <div class="tts-lang-switch">
+                                    <button type="button" class="tts-lang-btn active" data-lang="en" id="foodTtsLangEn" title="Listen in English">
+                                        <i class="fa-solid fa-earth-americas"></i> English
+                                    </button>
+                                    <button type="button" class="tts-lang-btn" data-lang="hi" id="foodTtsLangHi" title="हिंदी में सुनें">
+                                        <i class="fa-solid fa-language"></i> हिंदी
+                                    </button>
+                                </div>
+
+                                <!-- Audio Playback Controls -->
+                                <div class="tts-playback-btns">
+                                    <button type="button" class="tts-play-btn" id="foodTtsPlayBtn" title="Play Voice Readout">
+                                        <i class="fa-solid fa-play"></i>
+                                        <span class="tts-play-label">Listen</span>
+                                    </button>
+                                    <button type="button" class="tts-stop-btn" id="foodTtsStopBtn" title="Stop Audio" style="display: none;">
+                                        <i class="fa-solid fa-stop"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Animated Equalizer & Live Subtitle Preview -->
+                        <div class="quick-tts-transcript-wrap" id="foodTtsTranscriptWrap">
+                            <div class="quick-tts-equalizer" id="foodTtsEqualizer" style="display: none;">
+                                <span class="eq-bar"></span>
+                                <span class="eq-bar"></span>
+                                <span class="eq-bar"></span>
+                                <span class="eq-bar"></span>
+                                <span class="eq-bar"></span>
+                            </div>
+                            <div class="quick-tts-text" id="foodTtsTranscript">
+                                Safe for standard consumption.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3 Quick Cards Grid -->
+                    <div class="quick-cards-grid">
+                        <!-- Card 1: Can I Eat It? -->
+                        <div class="glass-card quick-info-card card-decision">
+                            <div class="quick-card-header">
+                                <div class="quick-card-icon"><i class="fa-solid fa-utensils"></i></div>
+                                <h3>Can I Eat / Drink This?</h3>
+                            </div>
+                            <p id="foodQuickCanConsumeText" class="quick-card-body-text">Loading dietary recommendation...</p>
+                        </div>
+
+                        <!-- Card 2: Key Health Risks & Additives -->
+                        <div class="glass-card quick-info-card card-risks">
+                            <div class="quick-card-header">
+                                <div class="quick-card-icon icon-amber"><i class="fa-solid fa-shield-cat"></i></div>
+                                <h3>Key Health Risks & Additives</h3>
+                            </div>
+                            <ul id="foodQuickRisksList" class="quick-bullet-list">
+                                <!-- Bullet points populated by JS -->
+                            </ul>
+                        </div>
+
+                        <!-- Card 3: Foods / Meds to Avoid With This -->
+                        <div class="glass-card quick-info-card card-interactions">
+                            <div class="quick-card-header">
+                                <div class="quick-card-icon icon-rose"><i class="fa-solid fa-ban"></i></div>
+                                <h3>Do Not Eat / Take Along With</h3>
+                            </div>
+                            <ul id="foodQuickInteractionsList" class="quick-bullet-list">
+                                <!-- Bullet points populated by JS -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Age-Group Consumption & Tolerance Guide (Quick View) -->
+                    <div class="glass-card quick-age-tolerance-card" id="foodQuickAgeToleranceCard">
+                        <div class="quick-card-header">
+                            <div class="quick-card-icon icon-cyan"><i class="fa-solid fa-people-group"></i></div>
+                            <div>
+                                <h3>Age-Group Consumption & Tolerance Guide</h3>
+                                <span class="card-subtitle">Intake tolerance, portion advice, and digestive safety across life stages</span>
+                            </div>
+                        </div>
+                        <div class="age-tolerance-grid" id="foodQuickAgeGrid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Clinical Analysis Container (Food) -->
+                <div id="foodDetailedView" class="detailed-analysis-view" style="display: none;">
+                    <!-- Food Specific: Sugar Audit Section -->
+                    <div id="foodSugarSection" class="dashboard-grid">
+                        <!-- Sugar Dial Card -->
+                        <div class="glass-card sugar-card">
+                            <div class="card-header">
+                                <div class="card-icon sugar-icon"><i class="fa-solid fa-cubes-stacked"></i></div>
+                                <div>
+                                    <h3 class="card-title">Added Sugar & Glycemic Audit</h3>
+                                    <span class="card-subtitle">WHO Recommended Limit: 25g (6 tsp) / day</span>
+                                </div>
+                            </div>
+                            <div class="sugar-meter-wrapper">
+                                <div class="sugar-gauge-bar-container">
+                                    <div class="sugar-gauge-fill" id="sugarGaugeFill" style="width: 45%;"></div>
+                                    <div class="gauge-marker marker-who" title="WHO 25g limit threshold"></div>
+                                </div>
+                                <div class="sugar-stats-row">
+                                    <div class="sugar-stat-box">
+                                        <span class="stat-value" id="resAddedSugar">12.5g</span>
+                                        <span class="stat-name">Added Sugar</span>
+                                    </div>
+                                    <div class="sugar-stat-box">
+                                        <span class="stat-value" id="resTotalSugar">15.0g</span>
+                                        <span class="stat-name">Total Sugar</span>
+                                    </div>
+                                    <div class="sugar-stat-box highlight-stat">
+                                        <span class="stat-value" id="resWhoPct">50%</span>
+                                        <span class="stat-name">of Daily Limit</span>
+                                    </div>
+                                    <div class="sugar-stat-box">
+                                        <span class="stat-value" id="resGlycemicImpact">High</span>
+                                        <span class="stat-name">Glycemic Load</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sugar-explanation-box">
+                                <p id="resSugarExplanation">Sugar analysis text...</p>
+                                <div class="sugar-chips-list" id="resSugarTypesList">
+                                    <!-- Sugar types chips -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- NOVA & Nutrition Highlights Card -->
+                        <div class="glass-card nova-card">
+                            <div class="card-header">
+                                <div class="card-icon nova-icon"><i class="fa-solid fa-wheat-awn"></i></div>
+                                <div>
+                                    <h3 class="card-title">Processing & Nutrition Profile</h3>
+                                    <span class="card-subtitle">NOVA Classification & Key Macros</span>
+                                </div>
+                            </div>
+                            <div class="nova-badge-container">
+                                <div class="nova-level-badge" id="resNovaBadge">Group 4</div>
+                                <div class="nova-info">
+                                    <strong id="resNovaTitle">Ultra-Processed Food</strong>
+                                    <p id="resNovaDesc">Formulation with industrial additives and emulsifiers.</p>
+                                </div>
+                            </div>
+                            <div class="nutrition-macro-grid" id="resMacroGrid">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medicine Specific: API & Syrup Section -->
+                    <div id="medicineSection" class="dashboard-grid" style="display: none;">
+                        <div class="glass-card api-card">
+                            <div class="card-header">
+                                <div class="card-icon pharma-icon"><i class="fa-solid fa-capsules"></i></div>
+                                <div>
+                                    <h3 class="card-title">Active Pharmaceutical Ingredients (API)</h3>
+                                    <span class="card-subtitle" id="resTherapeuticClass">Therapeutic Class</span>
+                                </div>
+                            </div>
+                            <div class="api-list" id="resApiList">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+
+                        <div class="glass-card pharma-sugar-card">
+                            <div class="card-header">
+                                <div class="card-icon syrup-icon"><i class="fa-solid fa-bottle-droplet"></i></div>
+                                <div>
+                                    <h3 class="card-title">Syrup Base, Sugar & Alcohol Content</h3>
+                                    <span class="card-subtitle">Important for Diabetics & Pediatric Safety</span>
+                                </div>
+                            </div>
+                            <div class="pharma-excipient-content" id="resPharmaSugarContent">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Full Ingredients Breakdown Table -->
+                    <div class="glass-card ingredients-card">
+                        <div class="card-header">
+                            <div class="card-icon ing-icon"><i class="fa-solid fa-list-check"></i></div>
+                            <div>
+                                <h3 class="card-title">Ingredient & Additive Breakdown</h3>
+                                <span class="card-subtitle" id="resIngredientCount">0 Ingredients Identified</span>
+                            </div>
+                        </div>
+                        <div class="ingredients-table-wrapper">
+                            <table class="custom-table" id="ingredientsTable">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Ingredient / Additive</th>
+                                        <th>Code (INS / E)</th>
+                                        <th>Function</th>
+                                        <th>Safety Status</th>
+                                        <th>Health Context & Scientific Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ingredientsTableBody">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Demographic & Health Advisories Grid -->
+                    <div class="glass-card demo-advisory-card">
+                        <div class="card-header">
+                            <div class="card-icon heart-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                            <div>
+                                <h3 class="card-title">Demographic & Dietary Advisories</h3>
+                                <span class="card-subtitle">Suitability for children, diabetics, and pregnant individuals</span>
+                            </div>
+                        </div>
+                        <div class="advisory-grid" id="advisoryGrid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Detailed Age-Group Tolerance & Physiological Impact Matrix -->
+                    <div class="glass-card detailed-age-matrix-card" id="foodDetailedAgeMatrixCard">
+                        <div class="card-header">
+                            <div class="card-icon age-icon"><i class="fa-solid fa-people-roof"></i></div>
+                            <div>
+                                <h3 class="card-title">Comprehensive Age-Group Tolerance & Metabolic Matrix</h3>
+                                <span class="card-subtitle">Metabolic clearance, portion limits, and physiological vulnerabilities across life stages</span>
+                            </div>
+                        </div>
+                        <div class="detailed-age-grid" id="foodDetailedAgeGrid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                    <!-- Clinical Warnings / Red Flags & Positive Highlights -->
+                    <div class="two-col-grid">
+                        <div class="glass-card pros-card">
+                            <div class="card-header">
+                                <div class="card-icon positive-icon"><i class="fa-solid fa-thumbs-up"></i></div>
+                                <h3 class="card-title">Positive Highlights</h3>
+                            </div>
+                            <ul class="bullet-list positive-list" id="resPositivesList">
+                                <!-- Populated by JS -->
+                            </ul>
+                        </div>
+
+                        <div class="glass-card cons-card">
+                            <div class="card-header">
+                                <div class="card-icon warning-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                                <h3 class="card-title">Points of Caution</h3>
+                            </div>
+                            <ul class="bullet-list warning-list" id="resConcernsList">
+                                <!-- Populated by JS -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Healthier Cleaner Alternatives (Food) or Dosage Instructions (Medicine) -->
+                    <div class="glass-card bottom-card" id="bottomActionCard">
+                        <div class="card-header">
+                            <div class="card-icon alt-icon"><i class="fa-solid fa-seedling"></i></div>
+                            <div>
+                                <h3 class="card-title" id="bottomCardTitle">Cleaner Alternatives & Swaps</h3>
+                                <span class="card-subtitle" id="bottomCardSubtitle">Healthier substitutes with cleaner ingredient profiles</span>
+                            </div>
+                        </div>
+                        <div class="bottom-card-content" id="bottomCardContent">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===============================================================
+             WORKSPACE 2: DEDICATED MEDICINE & SALTS INTERFACE
+             =============================================================== -->
+        <div id="medicineAppWorkspace" class="app-workspace" style="display: none;">
+            <!-- Medicine Hero Section -->
+            <section class="hero-section pharma-hero-section">
+                <div class="badge-pill pharma-badge-pill">
+                    <i class="fa-solid fa-prescription-bottle-medical"></i>
+                    <span>Clinical Pharmacology & Active Salts Intelligence</span>
+                </div>
+                <h1 class="hero-title">Know what’s in your medicine & what happens after taking.</h1>
+                <p class="hero-desc">
+                    Search or upload a photo of any pharmaceutical tablet, capsule, or syrup to decode its <strong>active chemical salts (APIs)</strong>, dosage strengths, and <strong>exact side effects timeline after taking</strong>.
+                </p>
+            </section>
+
+            <!-- Medicine Mode Navigation Tabs -->
+            <section class="tabs-container pharma-tabs-container">
+                <div class="tabs-nav pharma-tabs-nav" role="tablist">
+                    <button class="tab-btn med-tab-btn active" data-med-tab="med-search-tab">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search Medicine & Salts</span>
+                    </button>
+                    <button class="tab-btn med-tab-btn" data-med-tab="med-scan-tab">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>Snap Medicine Box / Strip</span>
+                    </button>
+                    <button class="tab-btn med-tab-btn" data-med-tab="med-custom-tab">
+                        <i class="fa-solid fa-receipt"></i>
+                        <span>Paste Rx / Composition</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Tab 1: Dedicated Medicine Search Panel -->
+            <section id="med-search-tab" class="med-tab-content active">
+                <div class="search-card glass-panel pharma-search-panel">
+                    <div class="med-banner-row">
+                        <div class="med-banner-icon-box">
+                            <i class="fa-solid fa-pills"></i>
+                        </div>
+                        <div class="med-banner-text">
+                            <h2 class="med-banner-title">Medicine Salts & Post-Consumption Side Effects</h2>
+                            <p class="med-banner-desc">Instant pharmacological breakdown: Active salt entities, biochemical mechanisms, immediate post-taking timeline (30-120 mins), and common/severe side effects.</p>
+                        </div>
+                    </div>
+
+                    <form id="medicineSearchForm" class="search-input-wrapper pharma-input-wrapper">
+                        <i class="fa-solid fa-prescription search-icon pharma-icon-search"></i>
+                        <input type="text" id="medSearchInput" class="search-input" placeholder="Search medicine brand or salt (e.g. 'Dolo 650', 'Augmentin 625', 'Combiflam', 'Allegra 120', 'Pantocid 40', 'Telma 40')..." autocomplete="off">
+                        <button type="submit" class="primary-btn pharma-search-btn">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>Search Salts & Side Effects</span>
+                        </button>
+                    </form>
+
+                    <!-- Quick Medicine Examples Pills -->
+                    <div class="quick-examples-container">
+                        <span class="quick-label"><i class="fa-solid fa-capsules" style="color: var(--accent-cyan);"></i> Popular Medicines & Salt Formulations:</span>
+                        <div class="chips-group" id="medSampleChipsGroup">
+                            <button class="chip-item med-sample-chip" data-query="Dolo 650 Tablet (Paracetamol 650mg)">💊 Dolo 650 (Paracetamol)</button>
+                            <button class="chip-item med-sample-chip" data-query="Augmentin 625 Duo (Amoxicillin + Clavulanic Acid)">🛡️ Augmentin 625 (Amox + Clav)</button>
+                            <button class="chip-item med-sample-chip" data-query="Combiflam Tablet (Ibuprofen + Paracetamol)">⚡ Combiflam (Ibuprofen + Paracetamol)</button>
+                            <button class="chip-item med-sample-chip" data-query="Allegra 120mg Tablet (Fexofenadine HCl)">🤧 Allegra 120 (Fexofenadine)</button>
+                            <button class="chip-item med-sample-chip" data-query="Pantocid 40 (Pantoprazole Sodium 40mg)">🔥 Pantocid 40 (Pantoprazole)</button>
+                            <button class="chip-item med-sample-chip" data-query="Telma 40 Tablet (Telmisartan 40mg)">🫀 Telma 40 (Telmisartan)</button>
+                            <button class="chip-item med-sample-chip" data-query="Meftal-Spas (Mefenamic Acid + Dicyclomine)">🩹 Meftal-Spas (Mefenamic + Dicyclo)</button>
+                            <button class="chip-item med-sample-chip" data-query="Azithral 500 (Azithromycin 500mg)">🦠 Azithral 500 (Azithromycin)</button>
+                            <button class="chip-item med-sample-chip" data-query="Benadryl Cough Syrup (Diphenhydramine + Ammonium Chloride)">🍯 Benadryl Syrup</button>
+                            <button class="chip-item med-sample-chip" data-query="Metformin 500mg Tablet">🩸 Metformin 500mg</button>
+                        </div>
+                    </div>
+
+                    <div class="helper-note pharma-helper-note">
+                        <i class="fa-solid fa-stethoscope"></i>
+                        <span>Focused strictly on active pharmaceutical salts, biological action, side effects after taking, dosage guidelines, and cheaper generic salt alternatives.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 2: Scan Medicine Strip / Box Photo View -->
+            <section id="med-scan-tab" class="med-tab-content" style="display: none;">
+                <div class="scan-card glass-panel pharma-scan-panel">
+                    <div class="drop-zone pharma-drop-zone" id="medDropZone">
+                        <div class="drop-zone-content">
+                            <div class="drop-zone-icon pharma-drop-icon">
+                                <i class="fa-solid fa-prescription-bottle-medical"></i>
+                            </div>
+                            <h3>Upload or Drop Medicine Packaging / Strip Photo</h3>
+                            <p>Take or upload a photo of the pharmaceutical packaging, tablet strip (front or back), or syrup bottle. AI Vision will detect active chemical salts & dosage strength automatically.</p>
+                            <input type="file" id="medFileInput" accept="image/*" class="file-input-hidden">
+                            <button type="button" class="secondary-btn pharma-browse-btn" id="medBrowseBtn">
+                                <i class="fa-solid fa-image"></i> Choose Medicine Photo
+                            </button>
+                            <button type="button" class="secondary-btn pharma-browse-btn" id="medCameraBtn">
+                                <i class="fa-solid fa-camera"></i> Use Camera
+                            </button>
+                        </div>
+                        <div class="camera-panel" id="medCameraPanel" style="display: none;">
+                            <video id="medCameraVideo" class="camera-video" autoplay muted playsinline></video>
+                            <div class="camera-actions">
+                                <button type="button" class="primary-btn pharma-search-btn" id="medCaptureBtn"><i class="fa-solid fa-camera"></i> Capture Photo</button>
+                                <button type="button" class="secondary-btn" id="medCloseCameraBtn"><i class="fa-solid fa-xmark"></i> Close Camera</button>
+                            </div>
+                        </div>
+                        <div class="drop-zone-preview" id="medPreviewContainer" style="display: none;">
+                            <img id="medImagePreview" alt="Medicine Preview" class="preview-img">
+                            <div class="preview-actions">
+                                <button type="button" id="medRemoveImgBtn" class="icon-btn danger-btn" title="Remove image"><i class="fa-solid fa-trash"></i></button>
+                                <input type="text" id="medImageNameHint" class="input-field pharma-hint-input" placeholder="Optional Medicine Name / Brand (e.g. Dolo 650 or Augmentin)">
+                                <button type="button" id="medAnalyzeImgBtn" class="primary-btn pharma-search-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Read & Analyze Medicine Photo</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="helper-note pharma-helper-note" style="margin-top: 1.2rem;">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Tip: For best clinical accuracy, ensure the printed active salt formulation text (e.g. "Paracetamol IP 650mg") is clearly visible.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 3: Paste Medicine Rx / Custom Composition -->
+            <section id="med-custom-tab" class="med-tab-content" style="display: none;">
+                <div class="custom-card glass-panel pharma-custom-panel">
+                    <div class="input-grid">
+                        <div class="input-col">
+                            <label for="medCustomName" class="input-label">Medicine Commercial Name / Brand (Optional)</label>
+                            <input type="text" id="medCustomName" class="input-field" placeholder="e.g. Combiflam, Pan-D, or Moxikind-CV 625">
+                        </div>
+                        <div class="input-col">
+                            <label for="medCustomForm" class="input-label">Dosage Form</label>
+                            <select id="medCustomForm" class="input-field">
+                                <option value="Tablet" selected>Oral Tablet / Caplet</option>
+                                <option value="Capsule">Capsule</option>
+                                <option value="Syrup">Syrup / Suspension Liquid</option>
+                                <option value="Drops">Oral / Eye / Ear Drops</option>
+                                <option value="Ointment">Topical Ointment / Gel</option>
+                                <option value="Injection">Injection / Infusion</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="textarea-wrapper">
+                        <label for="medCustomSaltsText" class="input-label">Paste Active Salts Formulation / Rx Text</label>
+                        <textarea id="medCustomSaltsText" class="custom-textarea" rows="5" placeholder="e.g. Each film-coated tablet contains: Amoxicillin Trihydrate IP eq. to Amoxicillin 500mg, Potassium Clavulanate Diluted IP eq. to Clavulanic Acid 125mg..."></textarea>
+                    </div>
+                    <button type="button" id="medAnalyzeCustomBtn" class="primary-btn pharma-search-btn">
+                        <i class="fa-solid fa-flask-vial"></i> Analyze Medicine Salts & Side Effects
+                    </button>
+                    <div class="helper-note pharma-helper-note" style="margin-top: 1.2rem;">
+                        <i class="fa-solid fa-pills"></i>
+                        <span>Paste composition from digital prescriptions, pharmacy receipts, or online medicine delivery portals.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Medicine Loading Indicator -->
+            <div id="medLoadingState" class="loading-container" style="display: none;">
+                <div class="loading-pulse-ring"></div>
+                <div class="loading-spinner">
+                    <div class="spinner-inner"></div>
+                </div>
+                <h3 class="loading-title">Searching active medicine salts & side effects...</h3>
+                <p class="loading-sub">Decoding active compounds, safety profiles, and clinical impact...</p>
+            </div>
+        </div>
+
+        <!-- Comparison Result Container -->
+        <div id="compareResultContainer" class="result-container" style="display: none;">
+            <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Dedicated Medicine & Salts Clinical Result Container -->
+        <div id="medicineSaltsResultContainer" class="result-container" style="display: none;">
+            <!-- Top Medicine Header Card with Medicine Image -->
+            <div class="result-header-card glass-panel pharma-header-card">
+                <div class="product-identity-wrapper">
+                    <div class="product-avatar-box pharma-avatar-box" id="medResProductImgWrapper">
+                        <img id="medResProductImg" src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&auto=format&fit=crop&q=80" alt="Medicine Image" class="product-avatar-img pharma-avatar-img">
+                        <div class="product-avatar-badge pharma-badge"><i class="fa-solid fa-pills"></i></div>
+                    </div>
+                    <div class="header-left">
+                        <div class="category-tag pharma-category-tag" id="medResCategory">Therapeutic Class</div>
+                        <h2 class="product-title pharma-product-title" id="medResTitle">Medicine Name</h2>
+                        <div class="brand-serving pharma-brand-serving" id="medResGenericSalts">Active Salt(s) Formula</div>
+                        <div class="pharma-meta-pills" id="medResMetaPills">
+                            <span class="meta-pill" id="medResBrand">Brand</span>
+                            <span class="meta-pill" id="medResForm">Form: Tablet</span>
+                            <span class="meta-pill rx-pill" id="medResRxStatus">OTC / Prescription</span>
+                        </div>
+                        <p class="summary-verdict" id="medResSummary">Clinical pharmacological review...</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="grade-circle-card" id="medResGradeCard">
+                        <span class="grade-label">Safety Grade</span>
+                        <div class="grade-letter" id="medResGradeLetter">A</div>
+                        <span class="grade-desc" id="medResGradeDesc">Safe OTC</span>
+                    </div>
+                    <div class="score-pill">
+                        <span class="score-number" id="medResSafetyScore">92</span>
+                        <span class="score-max">/100</span>
+                        <span class="score-tag">Safety Index</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Toolbar & Primary Indications -->
+            <div class="result-toolbar pharma-toolbar">
+                <div class="primary-uses-wrapper">
+                    <span class="uses-label"><i class="fa-solid fa-notes-medical"></i> Treats:</span>
+                    <div class="uses-chips" id="medResUsesChips"></div>
+                </div>
+                <div class="toolbar-buttons">
+                    <button class="secondary-btn" id="printMedReportBtn">
+                        <i class="fa-solid fa-print"></i> Print Rx Guide
+                    </button>
+                    <button class="secondary-btn" id="copyMedSummaryBtn">
+                        <i class="fa-solid fa-copy"></i> Copy Summary
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sticky Reading Mode Switcher for Medicine -->
+            <div class="reading-mode-switcher-container">
+                <div class="reading-mode-switcher" id="medViewModeSwitcher">
+                    <button type="button" class="view-mode-btn active" data-view-mode="quick" id="medViewQuickBtn">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Quick Summary</span>
+                    </button>
+                    <button type="button" class="view-mode-btn" data-view-mode="detailed" id="medViewDetailedBtn">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Detailed Analysis</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Summary Mode Container (Senior / Fast Scan View) -->
+            <div id="medQuickSummaryView" class="quick-summary-view">
+                <!-- Immediate Danger Alert Banner (Shown if dangerous/critical warning exists) -->
+                <div id="medDangerBanner" class="urgent-danger-banner" style="display: none;">
+                    <div class="danger-banner-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="danger-banner-content">
+                        <h3 class="danger-banner-title">🚨 CRITICAL HEALTH ALERT</h3>
+                        <p id="medDangerBannerText" class="danger-banner-text">High risk medication warnings detected!</p>
+                    </div>
+                </div>
+
+                <!-- Color-Graded Verdict Banner -->
+                <div id="medQuickVerdictBanner" class="quick-verdict-banner verdict-safe">
+                    <div class="verdict-icon-box" id="medQuickVerdictIcon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div class="verdict-info-meta">
+                        <span class="verdict-sub-label">QUICK MEDICINE SCAN DECISION:</span>
+                        <h2 id="medQuickVerdictTitle" class="verdict-title-text">SAFE TO TAKE</h2>
+                    </div>
+                </div>
+
+                <!-- Voice Safety Assistant / Audio Readout Bar (Bilingual Hindi + English) -->
+                <div class="glass-card quick-tts-card" id="medQuickTtsCard">
+                    <div class="quick-tts-header">
+                        <div class="quick-tts-brand">
+                            <div class="quick-tts-icon-pulse" id="medTtsPulseIcon">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </div>
+                            <div class="quick-tts-info">
+                                <div class="quick-tts-title-row">
+                                    <h4 class="quick-tts-title">Voice Clinical Readout</h4>
+                                    <span class="tts-badge">AI Narration</span>
+                                </div>
+                                <p class="quick-tts-subtitle">Listen to instant medicine safety verdict & dosage guidelines</p>
+                            </div>
+                        </div>
+                        
+                        <div class="quick-tts-actions">
+                            <!-- Language Switcher -->
+                            <div class="tts-lang-switch">
+                                <button type="button" class="tts-lang-btn active" data-lang="en" id="medTtsLangEn" title="Listen in English">
+                                    <i class="fa-solid fa-earth-americas"></i> English
+                                </button>
+                                <button type="button" class="tts-lang-btn" data-lang="hi" id="medTtsLangHi" title="हिंदी में सुनें">
+                                    <i class="fa-solid fa-language"></i> हिंदी
+                                </button>
+                            </div>
+
+                            <!-- Audio Playback Controls -->
+                            <div class="tts-playback-btns">
+                                <button type="button" class="tts-play-btn" id="medTtsPlayBtn" title="Play Voice Readout">
+                                    <i class="fa-solid fa-play"></i>
+                                    <span class="tts-play-label">Listen</span>
+                                </button>
+                                <button type="button" class="tts-stop-btn" id="medTtsStopBtn" title="Stop Audio" style="display: none;">
+                                    <i class="fa-solid fa-stop"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Animated Equalizer & Live Subtitle Preview -->
+                    <div class="quick-tts-transcript-wrap" id="medTtsTranscriptWrap">
+                        <div class="quick-tts-equalizer" id="medTtsEqualizer" style="display: none;">
+                            <span class="eq-bar"></span>
+                            <span class="eq-bar"></span>
+                            <span class="eq-bar"></span>
+                            <span class="eq-bar"></span>
+                            <span class="eq-bar"></span>
+                        </div>
+                        <div class="quick-tts-text" id="medTtsTranscript">
+                            Safe for clinical usage under proper guidance.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 Quick Cards Grid -->
+                <div class="quick-cards-grid">
+                    <!-- Card 1: Can I Take It? -->
+                    <div class="glass-card quick-info-card card-decision">
+                        <div class="quick-card-header">
+                            <div class="quick-card-icon"><i class="fa-solid fa-pills"></i></div>
+                            <h3>Can I Take This Medicine?</h3>
+                        </div>
+                        <p id="medQuickCanConsumeText" class="quick-card-body-text">Loading clinical recommendation...</p>
+                    </div>
+
+                    <!-- Card 2: Key Side Effects & Symptoms -->
+                    <div class="glass-card quick-info-card card-risks">
+                        <div class="quick-card-header">
+                            <div class="quick-card-icon icon-amber"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <h3>Key Side Effects to Know</h3>
+                        </div>
+                        <ul id="medQuickRisksList" class="quick-bullet-list">
+                            <!-- Bullet points populated by JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Card 3: Drugs / Foods to Avoid Along With -->
+                    <div class="glass-card quick-info-card card-interactions">
+                        <div class="quick-card-header">
+                            <div class="quick-card-icon icon-rose"><i class="fa-solid fa-ban"></i></div>
+                            <h3>Do Not Take / Eat Along With</h3>
+                        </div>
+                        <ul id="medQuickInteractionsList" class="quick-bullet-list">
+                            <!-- Bullet points populated by JS -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Age-Group Consumption & Tolerance Guide (Quick View for Medicine) -->
+                <div class="glass-card quick-age-tolerance-card" id="medQuickAgeToleranceCard">
+                    <div class="quick-card-header">
+                        <div class="quick-card-icon icon-cyan"><i class="fa-solid fa-people-group"></i></div>
+                        <div>
+                            <h3>Age-Group Clinical Tolerance & Dosing Guide</h3>
+                            <span class="card-subtitle">Pediatric, youth, adult, and geriatric clinical suitability</span>
+                        </div>
+                    </div>
+                    <div class="age-tolerance-grid" id="medQuickAgeGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Clinical Analysis Container -->
+            <div id="medDetailedView" class="detailed-analysis-view" style="display: none;">
+                <!-- SECTION 1: Active Salts & Chemical Molecules -->
+                <div class="glass-card salts-card">
+                <div class="card-header">
+                    <div class="card-icon pharma-icon"><i class="fa-solid fa-atom"></i></div>
+                    <div>
+                        <h3 class="card-title">Active Salts & Chemical Molecules (APIs)</h3>
+                        <span class="card-subtitle" id="medResSaltCount">Active chemical entities formulated in this medicine</span>
+                    </div>
+                </div>
+                <div class="salts-grid" id="medSaltsGrid">
+                    <!-- Populated dynamically by JS -->
+                </div>
+                <div class="salt-rationale-box" id="medSaltRationaleBox" style="display: none;">
+                    <div class="rationale-header">
+                        <i class="fa-solid fa-link"></i>
+                        <strong>Why these salts are combined (Formulation Rationale):</strong>
+                    </div>
+                    <p id="medSaltRationaleText" class="rationale-text"></p>
+                </div>
+            </div>
+
+            <!-- SECTION 2: Dedicated "Side Effects After Taking" Multi-Stage Dashboard -->
+            <div class="glass-card side-effects-card">
+                <div class="card-header">
+                    <div class="card-icon warning-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div>
+                        <h3 class="card-title">Side Effects After Taking (Post-Consumption Analysis)</h3>
+                        <span class="card-subtitle">What to expect post-intake: Immediate timeline, common reactions, management tips, and red flags</span>
+                    </div>
+                </div>
+
+                <!-- Stage A: Immediate Post-Intake Timeline (30-120 mins) -->
+                <div class="timeline-subcard">
+                    <div class="subcard-title">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <span>Immediate Sensations (First 30 to 120 Minutes After Taking)</span>
+                    </div>
+                    <ul class="bullet-list immediate-effects-list" id="medImmediateEffectsList">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+
+                <!-- Stage B: Common Side Effects with Management Tips -->
+                <div class="common-effects-subcard">
+                    <div class="subcard-title">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>Common Side Effects & How to Manage Them</span>
+                    </div>
+                    <div class="common-effects-grid" id="medCommonEffectsGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Stage C: Red Flag / Severe Warning Signs -->
+                <div class="severe-reactions-subcard">
+                    <div class="severe-header">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <strong>Emergency Alert: Severe Reactions / Red Flags (Stop Medication Immediately)</strong>
+                    </div>
+                    <div class="severe-reactions-list" id="medSevereReactionsList">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Stage D: Long-Term / Chronic Overuse Impact -->
+                <div class="long-term-subcard" id="medLongTermSubcard">
+                    <div class="long-term-header">
+                        <i class="fa-solid fa-calendar-xmark"></i>
+                        <strong>Long-Term / Chronic Overuse Considerations:</strong>
+                    </div>
+                    <p id="medLongTermText" class="long-term-desc"></p>
+                </div>
+            </div>
+
+            <!-- SECTION 3: How to Take & Administration Guidelines -->
+            <div class="dashboard-grid med-guidelines-grid">
+                <div class="glass-card dose-card">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: rgba(16,185,129,0.15); color: #34d399;"><i class="fa-solid fa-utensils"></i></div>
+                        <div>
+                            <h3 class="card-title">How & When to Take</h3>
+                            <span class="card-subtitle">Food relation, timing, and max daily safety ceiling</span>
+                        </div>
+                    </div>
+                    <div class="dose-instructions-list">
+                        <div class="dose-item">
+                            <div class="dose-label"><i class="fa-solid fa-bowl-food"></i> Food Relation</div>
+                            <div class="dose-val highlight-val" id="medFoodRelation">Take After Food</div>
+                        </div>
+                        <div class="dose-item">
+                            <div class="dose-label"><i class="fa-solid fa-hourglass-half"></i> Timing & Dose Gap</div>
+                            <div class="dose-val" id="medDoseTiming">Every 6-8 hours as required</div>
+                        </div>
+                        <div class="dose-item">
+                            <div class="dose-label"><i class="fa-solid fa-shield-halved"></i> 24-Hour Max Safety Limit</div>
+                            <div class="dose-val danger-val" id="medMaxLimit">Max 4000mg per 24 hours</div>
+                        </div>
+                        <div class="dose-item">
+                            <div class="dose-label"><i class="fa-solid fa-arrow-rotate-right"></i> Missed Dose Rule</div>
+                            <div class="dose-val" id="medMissedDose">Take as soon as remembered</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card warnings-card">
+                    <div class="card-header">
+                        <div class="card-icon" style="background: rgba(239,68,68,0.15); color: #f87171;"><i class="fa-solid fa-ban"></i></div>
+                        <div>
+                            <h3 class="card-title">Crucial Precautions & Substance Alerts</h3>
+                            <span class="card-subtitle">Alcohol, driving safety, and organ vigilance</span>
+                        </div>
+                    </div>
+                    <div class="precaution-boxes">
+                        <div class="precaution-box alcohol-box">
+                            <div class="prec-icon"><i class="fa-solid fa-wine-glass-empty"></i></div>
+                            <div class="prec-content">
+                                <strong>Alcohol Interaction</strong>
+                                <p id="medAlcoholWarning">Strictly avoid alcohol while taking this medicine.</p>
+                            </div>
+                        </div>
+                        <div class="precaution-box driving-box">
+                            <div class="prec-icon"><i class="fa-solid fa-car-side"></i></div>
+                            <div class="prec-content">
+                                <strong>Driving & Alertness</strong>
+                                <p id="medDrivingWarning">Avoid driving if feeling drowsy or dizzy.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 4: Demographic & Organ Safety Grid -->
+            <div class="glass-card demo-advisory-card">
+                <div class="card-header">
+                    <div class="card-icon heart-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <div>
+                        <h3 class="card-title">Clinical Demographic & Organ Safety Matrix</h3>
+                        <span class="card-subtitle">Pregnancy FDA category, lactation, pediatric, liver, kidney, and glycemic safety</span>
+                    </div>
+                </div>
+                <div class="advisory-grid" id="medDemoAdvisoryGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- SECTION 4B: Detailed Age-Group Clinical Tolerance Matrix -->
+            <div class="glass-card detailed-age-matrix-card" id="medDetailedAgeMatrixCard">
+                <div class="card-header">
+                    <div class="card-icon age-icon"><i class="fa-solid fa-people-roof"></i></div>
+                    <div>
+                        <h3 class="card-title">Comprehensive Age-Group Clinical Tolerance & Safety Matrix</h3>
+                        <span class="card-subtitle">Pediatric caution, adult therapeutic clearance, and geriatric renal/hepatic safety</span>
+                    </div>
+                </div>
+                <div class="detailed-age-grid" id="medDetailedAgeGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- SECTION 5: Critical Drug-Drug Interactions -->
+            <div class="glass-card interactions-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: rgba(245,158,11,0.15); color: #f59e0b;"><i class="fa-solid fa-shuffle"></i></div>
+                    <div>
+                        <h3 class="card-title">Dangerous Drug-Drug Interactions</h3>
+                        <span class="card-subtitle">Do not combine with these medications without doctor supervision</span>
+                    </div>
+                </div>
+                <div class="interactions-grid" id="medInteractionsGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- SECTION 6: Generic & Cheaper Equivalent Salt Substitutes -->
+            <div class="glass-card substitutes-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: rgba(14,165,233,0.15); color: #38bdf8;"><i class="fa-solid fa-pills"></i></div>
+                    <div>
+                        <h3 class="card-title">Generic & Equivalent Salt Substitutes</h3>
+                        <span class="card-subtitle">Cost-saving alternative brands with identical active salt molecules</span>
+                    </div>
+                </div>
+                <div class="substitutes-grid" id="medSubstitutesGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <i class="fa-solid fa-flask-vial" style="color: var(--accent-primary);"></i>
+                <strong>LabelLogic AI</strong>
+                <span>• Food, Medicine & Salt Safety Intelligence</span>
+            </div>
+            <p class="footer-note">Designed to foster honest dietary awareness, identify active salts, audit post-consumption side effects, and decode ingredients.</p>
+            <div class="disclaimer-text">
+                <i class="fa-solid fa-circle-info"></i> Note: LabelLogic AI is an educational reference guide. Always consult a qualified medical doctor or registered clinical pharmacist before taking or discontinuing any medication.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript App Bundle -->
+    <script src="/static/app.js?v=14.0"></script>
+</body>
+</html>
